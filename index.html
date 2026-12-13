@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#C8102E">
+  <meta name="description" content="Burger — hambúrgueres artesanais, pizzas e sabores americanos preparados na hora.">
+  <title>Burger | Taste the Difference</title>
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       CONFIGURAÇÕES E RESET
+    ========================== */
+    :root {
+      --red: #C8102E;
+      --red-dark: #9F0C24;
+      --mustard: #F5A623;
+      --cream: #FFF6E5;
+      --ink: #271817;
+      --muted: #766663;
+      --white: #FFFFFF;
+      --shadow: 0 18px 50px rgba(65, 25, 18, .12);
+      --radius: 28px;
+      --display: "Lilita One", Impact, sans-serif;
+      --body: "Poppins", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { font-family: var(--body); color: var(--ink); background: var(--cream); overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--mustard); outline-offset: 4px; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 88px 0; position: relative; }
+    .eyebrow { color: var(--red); text-transform: uppercase; font-size: .76rem; font-weight: 800; letter-spacing: .18em; }
+    .section-title { font: clamp(2.35rem, 5vw, 4.1rem)/.98 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+    .section-copy { color: var(--muted); line-height: 1.8; font-size: .94rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; padding: 14px 24px; background: var(--mustard); color: #29170e; font-weight: 800; font-size: .82rem; cursor: pointer; transition: transform .25s, background .25s, box-shadow .25s; box-shadow: 0 8px 20px rgba(245,166,35,.22); }
+    .btn:hover { transform: translateY(-4px); background: #ffc04f; box-shadow: 0 13px 25px rgba(245,166,35,.3); }
+    .btn-red { background: var(--red); color: white; box-shadow: 0 8px 20px rgba(200,16,46,.2); }
+    .btn-red:hover { background: var(--red-dark); }
+    .pill { border-radius: 999px; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================
+       HEADER / NAVEGAÇÃO
+    ========================== */
+    .site-header { position: absolute; z-index: 20; top: 18px; left: 0; width: 100%; }
+    .nav-shell { min-height: 76px; padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.97); box-shadow: 0 10px 35px rgba(55,20,15,.13); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(10px, 1.7vw, 24px); list-style: none; }
+    .nav-links a { font-size: .72rem; font-weight: 700; color: #493b38; transition: color .2s; }
+    .nav-links a:hover { color: var(--red); }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font: 2rem var(--display); color: var(--red); letter-spacing: -.04em; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--mustard); color: var(--red); border-radius: 50% 50% 45% 45%; font: 1.15rem var(--display); transform: rotate(-8deg); }
+    .nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: 9px; }
+    .nav-actions .btn { padding: 11px 16px; font-size: .7rem; }
+    .cart-btn { background: var(--red); color: white; box-shadow: none; }
+    .menu-toggle { display: none; border: 0; background: var(--cream); color: var(--red); width: 43px; height: 43px; border-radius: 50%; font-size: 1.35rem; cursor: pointer; }
+
+    /* =========================
+       HERO
+    ========================== */
+    .hero { min-height: 720px; padding: 160px 0 120px; background: var(--red); color: white; position: relative; isolation: isolate; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; z-index: -1; left: -8%; bottom: -115px; width: 116%; height: 190px; background: var(--cream); border-radius: 50% 50% 0 0 / 55% 55% 0 0; transform: rotate(-2deg); }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: center; gap: 10px; position: relative; z-index: 2; }
+    .hero-copy { position: relative; z-index: 3; }
+    .hero-kicker { color: var(--mustard); font-size: .78rem; letter-spacing: .22em; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; }
+    .hero h1 { font: clamp(3.5rem, 7.1vw, 6.8rem)/.82 var(--display); letter-spacing: -.025em; text-transform: uppercase; max-width: 650px; }
+    .hero h1 span { color: var(--mustard); display: block; }
+    .hero-copy p { max-width: 350px; margin: 24px 0; color: rgba(255,255,255,.82); line-height: 1.8; font-size: .9rem; }
+    .hero-visual { position: relative; min-width: 0; }
+    .hero-burger { width: min(590px, 130%); max-width: none; margin-left: -12%; filter: drop-shadow(0 28px 24px rgba(45,0,0,.32)); animation: float 4.5s ease-in-out infinite; position: relative; z-index: 2; }
+    .side-food { width: 190px; height: 190px; object-fit: cover; border-radius: 50%; border: 8px solid rgba(255,255,255,.9); position: absolute; box-shadow: var(--shadow); }
+    .side-food.pizza { top: 2%; left: -15%; transform: rotate(-13deg); }
+    .side-food.fries { right: -18%; bottom: 0; width: 150px; height: 150px; transform: rotate(12deg); }
+    .ingredient { position: absolute; z-index: 3; font-size: clamp(1.8rem, 4vw, 3rem); filter: drop-shadow(0 8px 7px rgba(0,0,0,.15)); animation: spin 8s ease-in-out infinite; pointer-events: none; }
+    .ingredient.i1 { top: 4%; right: 10%; }
+    .ingredient.i2 { bottom: 12%; left: 1%; animation-delay: -2s; }
+    .ingredient.i3 { top: 28%; left: -14%; animation-delay: -4s; }
+    .ingredient.i4 { bottom: 4%; right: 2%; animation-delay: -1s; }
+    .hero-sticker { position: absolute; z-index: 4; right: 2%; top: 8%; width: 105px; height: 105px; border-radius: 50%; background: var(--mustard); color: var(--red); display: grid; place-items: center; text-align: center; font: 1.2rem/1 var(--display); transform: rotate(12deg); border: 5px dotted rgba(200,16,46,.4); }
+    .hero-note { margin-top: 20px; font-size: .72rem; font-weight: 700; color: rgba(255,255,255,.7); letter-spacing: .08em; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-16px) rotate(1deg); } }
+    @keyframes spin { 0%,100% { transform: rotate(-9deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-10px); } }
+
+    /* =========================
+       DIFERENCIAIS
+    ========================== */
+    .why { text-align: center; padding-top: 70px; }
+    .why .section-copy { max-width: 620px; margin: 18px auto 42px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .feature { padding: 28px 18px; background: white; border-radius: var(--radius); box-shadow: 0 10px 35px rgba(65,25,18,.06); transition: transform .3s, background .3s; }
+    .feature:hover { transform: translateY(-8px); background: #fff0d3; }
+    .feature-icon { width: 66px; height: 66px; margin: 0 auto 17px; display: grid; place-items: center; border-radius: 22px; background: #fff0d3; font-size: 1.8rem; }
+    .feature h3 { font: 1.35rem var(--display); margin-bottom: 7px; }
+    .feature p { color: var(--muted); font-size: .78rem; line-height: 1.65; }
+
+    /* =========================
+       CATEGORIAS
+    ========================== */
+    .categories { padding: 45px 0 80px; overflow: hidden; }
+    .categories-head { text-align: center; margin-bottom: 30px; }
+    .category-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 850px; margin-inline: auto; }
+    .category { border: 2px solid transparent; background: white; padding: 12px 10px 17px; border-radius: 26px; text-align: center; cursor: pointer; box-shadow: 0 8px 28px rgba(65,25,18,.06); transition: .25s; color: var(--ink); }
+    .category img { width: 100%; height: 115px; object-fit: cover; border-radius: 18px; margin-bottom: 12px; }
+    .category span { font: 1.25rem var(--display); }
+    .category:hover, .category.active { background: var(--red); color: white; transform: translateY(-6px); }
+    .category.active { border-color: var(--mustard); }
+
+    /* =========================
+       SOBRE
+    ========================== */
+    .about { background: #fff0d3; overflow: hidden; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-photo-wrap { position: relative; padding: 0 20px 20px 0; }
+    .about-photo { width: 100%; height: 480px; object-fit: cover; border-radius: 48% 48% 28px 28px; box-shadow: var(--shadow); }
+    .about-photo-wrap::after { content: ""; position: absolute; inset: 22px -3px -3px 22px; border: 3px solid var(--red); border-radius: 48% 48% 28px 28px; z-index: 0; }
+    .about-photo { position: relative; z-index: 1; }
+    .about-sticker { position: absolute; z-index: 2; right: -22px; bottom: 45px; width: 125px; height: 125px; background: var(--red); color: white; border: 7px solid #fff0d3; border-radius: 50%; display: grid; place-items: center; text-align: center; font: 1.35rem/1 var(--display); transform: rotate(9deg); }
+    .about-content .section-title { margin: 13px 0 20px; }
+    .benefits { list-style: none; margin: 25px 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .benefits li { font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+    .benefits li::before { content: "✓"; flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; background: var(--mustard); color: var(--red); border-radius: 50%; font-weight: 900; }
+
+    /* =========================
+       MENU POPULAR
+    ========================== */
+    .popular { background: var(--mustard); overflow: hidden; }
+    .popular::before, .popular::after { content: "✦"; position: absolute; color: rgba(200,16,46,.15); font-size: 15rem; font-family: var(--display); }
+    .popular::before { left: -45px; top: 20px; transform: rotate(-20deg); }
+    .popular::after { right: -40px; bottom: -60px; transform: rotate(18deg); }
+    .popular-head { text-align: center; position: relative; z-index: 1; margin-bottom: 35px; }
+    .popular-head .eyebrow { color: var(--red-dark); }
+    .menu-panel { position: relative; z-index: 1; background: white; border-radius: 36px; padding: 35px; box-shadow: 0 25px 60px rgba(105,58,0,.15); }
+    .menu-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 45px; }
+    .menu-item { display: grid; grid-template-columns: 82px 1fr auto; gap: 15px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #e8d9cb; }
+    .menu-item img { width: 82px; height: 82px; border-radius: 22px; object-fit: cover; }
+    .menu-item h3 { font: 1.25rem var(--display); }
+    .menu-item p { color: var(--muted); font-size: .72rem; line-height: 1.55; margin-top: 4px; }
+    .price { color: var(--red); font-weight: 800; white-space: nowrap; font-size: .95rem; }
+
+    /* =========================
+       CHEFS E ESTATÍSTICAS
+    ========================== */
+    .chefs-head { text-align: center; margin-bottom: 35px; }
+    .chef-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .chef-card { overflow: hidden; background: white; border-radius: 26px; box-shadow: 0 12px 35px rgba(65,25,18,.07); transition: transform .3s; }
+    .chef-card:hover { transform: translateY(-9px); }
+    .chef-card img { width: 100%; height: 260px; object-fit: cover; }
+    .chef-info { padding: 18px; text-align: center; }
+    .chef-info h3 { font: 1.35rem var(--display); }
+    .chef-info p { color: var(--red); font-size: .72rem; font-weight: 700; margin-top: 4px; }
+    .stats { margin-top: 65px; padding: 32px 25px; background: var(--red); color: white; border-radius: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
+    .stat strong { display: block; color: var(--mustard); font: clamp(2rem, 4vw, 3rem) var(--display); }
+    .stat span { font-size: .76rem; font-weight: 600; color: rgba(255,255,255,.85); }
+
+    /* =========================
+       DEPOIMENTOS
+    ========================== */
+    .testimonials { background: #fff0d3; text-align: center; }
+    .testimonial-box { max-width: 780px; margin: 35px auto 0; background: white; border-radius: 34px; padding: 42px 35px; box-shadow: var(--shadow); }
+    .quote-mark { color: var(--mustard); font: 5rem/.6 var(--display); }
+    .testimonial-text { color: #574744; font-size: 1rem; line-height: 1.9; margin: 20px auto; min-height: 86px; }
+    .testimonial-name { font: 1.45rem var(--display); }
+    .testimonial-role { color: var(--red); font-size: .75rem; font-weight: 700; margin-top: 4px; }
+    .slider-controls { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }
+    .slider-controls button { width: 45px; height: 45px; border: 0; border-radius: 50%; background: var(--red); color: white; font-size: 1.2rem; cursor: pointer; transition: .2s; }
+    .slider-controls button:hover { background: var(--red-dark); transform: scale(1.08); }
+
+    /* =========================
+       NEWSLETTER
+    ========================== */
+    .newsletter { padding: 85px 0; background: var(--red); color: white; overflow: hidden; }
+    .newsletter-inner { position: relative; z-index: 2; max-width: 700px; margin: auto; text-align: center; }
+    .newsletter .eyebrow { color: var(--mustard); }
+    .newsletter .section-title { margin: 12px 0; }
+    .newsletter p { color: rgba(255,255,255,.8); font-size: .86rem; line-height: 1.8; }
+    .newsletter-form { display: flex; gap: 8px; max-width: 520px; margin: 27px auto 0; padding: 7px; background: white; border-radius: 999px; }
+    .newsletter-form input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0 18px; border-radius: 999px; color: var(--ink); background: transparent; font-size: .85rem; }
+    .newsletter-form input:focus-visible { outline: 2px solid var(--mustard); outline-offset: -2px; }
+    .newsletter-form .btn { flex-shrink: 0; }
+    .newsletter-food { position: absolute; width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 8px solid rgba(255,255,255,.2); opacity: .9; }
+    .newsletter-food.left { left: -65px; bottom: -35px; transform: rotate(-13deg); }
+    .newsletter-food.right { right: -65px; top: -35px; transform: rotate(12deg); }
+
+    /* =========================
+       FOOTER
+    ========================== */
+    footer { background: #241615; color: white; padding: 65px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 35px; padding-bottom: 45px; }
+    footer .brand { color: white; margin-bottom: 15px; }
+    .footer-about { color: rgba(255,255,255,.62); font-size: .78rem; line-height: 1.8; max-width: 280px; }
+    .footer-col h3 { color: var(--mustard); font: 1.3rem var(--display); margin-bottom: 17px; }
+    .footer-col ul { list-style: none; display: grid; gap: 11px; }
+    .footer-col a, .footer-col p { color: rgba(255,255,255,.7); font-size: .78rem; line-height: 1.7; transition: color .2s; }
+    .footer-col a:hover { color: var(--mustard); }
+    .socials { display: flex; gap: 9px; margin-top: 18px; }
+    .socials a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: white; font-weight: 800; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; text-align: center; color: rgba(255,255,255,.45); font-size: .7rem; }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================== */
+    @media (max-width: 980px) {
+      .nav-shell { grid-template-columns: auto 1fr auto; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .nav-actions { grid-column: 2; grid-row: 1; }
+      .menu-toggle { display: grid; grid-column: 3; grid-row: 1; }
+      .nav-links { display: none; position: absolute; top: 88px; left: 20px; right: 20px; padding: 20px; background: white; border-radius: 24px; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 8px; font-size: .85rem; }
+      .hero-inner { grid-template-columns: 1fr 1.1fr; }
+      .hero-copy { grid-column: 1; }
+      .hero-visual { grid-column: 2; }
+      .hero h1 { font-size: clamp(3.4rem, 8vw, 5.5rem); }
+      .side-food.pizza { left: -5%; width: 140px; height: 140px; }
+      .side-food.fries { right: -7%; width: 120px; height: 120px; }
+      .about-grid { gap: 40px; }
+      .chef-card img { height: 220px; }
+      .newsletter-food { width: 130px; height: 130px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, 540px); }
+      .section { padding: 68px 0; }
+      .site-header { top: 10px; }
+      .nav-shell { min-height: 65px; padding: 9px 12px 9px 17px; gap: 7px; }
+      .brand { font-size: 1.65rem; }
+      .brand-mark { width: 29px; height: 29px; font-size: 1rem; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn { padding: 10px 12px; font-size: .62rem; }
+      .nav-actions .order-btn { display: none; }
+      .menu-toggle { width: 39px; height: 39px; }
+      .hero { min-height: 780px; padding: 125px 0 130px; }
+      .hero-inner { display: flex; flex-direction: column; align-items: stretch; text-align: center; gap: 5px; }
+      .hero-copy { order: 1; }
+      .hero h1 { font-size: clamp(3.4rem, 15vw, 5.5rem); margin-inline: auto; }
+      .hero-copy p { margin: 18px auto; max-width: 310px; font-size: .82rem; }
+      .hero-copy .btn { margin: auto; }
+      .hero-visual { order: 2; width: 100%; max-width: 470px; margin: -2px auto 0; }
+      .hero-burger { width: 105%; margin-left: -2.5%; }
+      .side-food.pizza { width: 105px; height: 105px; left: -1%; top: 8%; }
+      .side-food.fries { width: 92px; height: 92px; right: -1%; bottom: 2%; }
+      .hero-sticker { width: 78px; height: 78px; font-size: .9rem; right: 3%; top: 0; border-width: 3px; }
+      .ingredient { font-size: 1.8rem; }
+      .hero-note { margin-top: 0; }
+      .feature-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .feature { padding: 22px 12px; }
+      .feature-icon { width: 55px; height: 55px; font-size: 1.5rem; }
+      .feature h3 { font-size: 1.15rem; }
+      .category-row { display: flex; overflow-x: auto; padding: 8px 3px 20px; scroll-snap-type: x mandatory; }
+      .category { flex: 0 0 145px; scroll-snap-align: center; }
+      .category img { height: 100px; }
+      .about-grid { grid-template-columns: 1fr; gap: 38px; }
+      .about-photo-wrap { width: 88%; margin: auto; }
+      .about-photo { height: 350px; }
+      .about-content { text-align: center; }
+      .benefits { text-align: left; }
+      .menu-panel { padding: 22px 18px; border-radius: 27px; }
+      .menu-list { grid-template-columns: 1fr; }
+      .menu-item { grid-template-columns: 68px 1fr auto; gap: 11px; }
+      .menu-item img { width: 68px; height: 68px; border-radius: 17px; }
+      .menu-item h3 { font-size: 1.12rem; }
+      .menu-item p { font-size: .68rem; }
+      .price { font-size: .83rem; }
+      .chef-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .chef-card img { height: 190px; }
+      .chef-info { padding: 14px 8px; }
+      .chef-info h3 { font-size: 1.15rem; }
+      .stats { grid-template-columns: 1fr 1fr; padding: 25px 15px; margin-top: 40px; }
+      .testimonial-box { padding: 32px 20px; }
+      .testimonial-text { font-size: .88rem; }
+      .newsletter { padding: 70px 0; }
+      .newsletter-form { flex-direction: column; background: transparent; padding: 0; border-radius: 0; }
+      .newsletter-form input { min-height: 52px; background: white; }
+      .newsletter-form .btn { min-height: 50px; }
+      .newsletter-food { width: 85px; height: 85px; opacity: .35; }
+      .newsletter-food.left { left: -45px; bottom: -25px; }
+      .newsletter-food.right { right: -45px; top: -20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+    }
+    @media (max-width: 390px) {
+      .nav-actions .cart-btn { padding: 10px 9px; }
+      .brand { font-size: 1.45rem; }
+      .feature-grid, .chef-grid { gap: 9px; }
+      .benefits { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <nav class="container nav-shell" aria-label="Navegação principal">
+      <a class="brand" href="#home" aria-label="Burger - início"><span class="brand-mark">B</span>BURGER</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menus</a></li>
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#chefs">Chefs</a></li>
+        <li><a href="#offers">Ofertas</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn order-btn" href="#menu">Order Now ↗</a>
+        <a class="btn cart-btn" href="#menu" aria-label="Ver cardápio">Cart Now 🛒</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-kicker">The real american taste</div>
+          <h1>Taste the <span>difference</span></h1>
+          <p>Hambúrgueres suculentos, ingredientes frescos e aquele sabor americano que transforma qualquer momento em uma experiência.</p>
+          <a class="btn" href="#menu">Explore our menu <span aria-hidden="true">↗</span></a>
+          <div class="hero-note">FEITO NA HORA • FEITO COM PAIXÃO</div>
+        </div>
+        <div class="hero-visual" id="heroVisual">
+          <span class="ingredient i1" aria-hidden="true">🌶️</span>
+          <span class="ingredient i2" aria-hidden="true">🍅</span>
+          <span class="ingredient i3" aria-hidden="true">🧀</span>
+          <span class="ingredient i4" aria-hidden="true">🍟</span>
+          <div class="hero-sticker">100%<br>DELICIOUS</div>
+          <img class="side-food pizza" src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=500&q=85" alt="Hambúrguer artesanal com queijo e molho">
+          <img class="hero-burger" id="heroBurger" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=90" alt="Hambúrguer artesanal alto com queijo, alface e tomate">
+          <img class="side-food fries" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=85" alt="Porção de batatas fritas crocantes">
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="section why container" id="why">
+      <div class="reveal">
+        <div class="eyebrow">Why choose us</div>
+        <h2 class="section-title">Savor the Journey,<br>Discover the Delight</h2>
+        <p class="section-copy">A gente acredita que um bom burger começa com ingredientes de qualidade e termina com aquele sorriso de quem já quer repetir.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal"><div class="feature-icon">🏆</div><h3>Qualidade</h3><p>Ingredientes selecionados e sabor de verdade em cada mordida.</p></article>
+        <article class="feature reveal"><div class="feature-icon">🥬</div><h3>Comida Fresca</h3><p>Preparos feitos na hora, com cuidado em cada detalhe.</p></article>
+        <article class="feature reveal"><div class="feature-icon">👨‍🍳</div><h3>Melhor Chef</h3><p>Receitas especiais criadas por quem ama cozinhar.</p></article>
+        <article class="feature reveal"><div class="feature-icon">⏰</div><h3>Atendimento</h3><p>Atendimento atencioso para deixar seu pedido ainda melhor.</p></article>
+      </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="categories container" id="categories">
+      <div class="categories-head reveal"><div class="eyebrow">Explore our food</div><h2 class="section-title">Choose your craving</h2></div>
+      <div class="category-row">
+        <button class="category active" type="button" data-category="Hambúrguer"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=85" alt="Hambúrguer artesanal com queijo"><span>Hambúrgueres</span></button>
+        <button class="category" type="button" data-category="Batata frita"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=85" alt="Porção de batatas fritas crocantes"><span>Batata frita</span></button>
+        <button class="category" type="button" data-category="Sobremesa"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=85" alt="Sobremesa gelada com chocolate"><span>Sobremesas</span></button>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-wrap reveal">
+          <img class="about-photo" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=90" alt="Hambúrguer artesanal servido em mesa de restaurante">
+          <div class="about-sticker">LOVE<br>AT FIRST<br>BITE!</div>
+        </div>
+        <div class="about-content reveal">
+          <div class="eyebrow">Our story</div>
+          <h2 class="section-title">A World of Flavors in Every Bite</h2>
+          <p class="section-copy">Na Burger, cada receita é uma celebração da comida americana. Misturamos ingredientes frescos, combinações irresistíveis e muito carinho para servir momentos deliciosos.</p>
+          <ul class="benefits">
+            <li>Ingredientes selecionados</li>
+            <li>Receitas exclusivas</li>
+            <li>Preparo na hora</li>
+            <li>Sabor inesquecível</li>
+          </ul>
+          <a class="btn btn-red" href="#contact">Read More ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pratos populares -->
+    <section class="section popular" id="menu">
+      <div class="container">
+        <div class="popular-head reveal"><div class="eyebrow">Our best sellers</div><h2 class="section-title">Popular Dishes</h2><p class="section-copy">Os favoritos da casa, preparados para conquistar você.</p></div>
+        <div class="menu-panel reveal">
+          <div class="menu-list">
+            <article class="menu-item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=85" alt="Classic Burger"><div><h3>Classic Burger</h3><p>Pão brioche, burger bovino, queijo, alface e molho da casa.</p></div><span class="price">R$ 29,90</span></article>
+            <article class="menu-item"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=300&q=85" alt="Cheese Bacon Burger"><div><h3>Cheese Bacon</h3><p>Hambúrguer artesanal, queijo derretido e bacon crocante.</p></div><span class="price">R$ 34,90</span></article>
+            <article class="menu-item"><img src="https://images.unsplash.com/photo- burger" alt="Double Burger" onerror="this.src='https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300&q=85'"><div><h3>Double Burger</h3><p>Dois burgers suculentos, queijo e molho especial.</p></div><span class="price">R$ 38,90</span></article>
+            <article class="menu-item"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=85" alt="Golden Fries"><div><h3>Golden Fries</h3><p>Batatas douradas e crocantes com tempero especial.</p></div><span class="price">R$ 16,90</span></article>
+            <article class="menu-item"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=300&q=85" alt="Batata frita com cheddar"><div><h3>Cheddar Fries</h3><p>Batatas fritas cobertas com cheddar cremoso.</p></div><span class="price">R$ 22,90</span></article>
+            <article class="menu-item"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=85" alt="Milkshake de chocolate"><div><h3>Chocolate Shake</h3><p>Sobremesa cremosa de chocolate com cobertura.</p></div><span class="price">R$ 18,90</span></article>
+          </div>
+          <div style="text-align:center;margin-top:28px"><a class="btn btn-red" href="#contact">Peça agora ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chefs -->
+    <section class="section container" id="chefs">
+      <div class="chefs-head reveal"><div class="eyebrow">Meet our team</div><h2 class="section-title">Made by Passionate Chefs</h2><p class="section-copy">Talento, criatividade e paixão em cada prato.</p></div>
+      <div class="chef-grid">
+        <article class="chef-card reveal"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=85" alt="Chef profissional sorrindo"><div class="chef-info"><h3>Lucas Martins</h3><p>Head Chef</p></div></article>
+        <article class="chef-card reveal"><img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=600&q=85" alt="Chef profissional na cozinha"><div class="chef-info"><h3>Marina Costa</h3><p>Chef de Cuisine</p></div></article>
+        <article class="chef-card reveal"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=600&q=85" alt="Cozinheiro preparando pratos"><div class="chef-info"><h3>Rafael Lima</h3><p>Grill Master</p></div></article>
+        <article class="chef-card reveal"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=85" alt="Profissional de cozinha"><div class="chef-info"><h3>Julia Alves</h3><p>Pastry Chef</p></div></article>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><strong>25+</strong><span>Pratos no cardápio</span></div>
+        <div class="stat"><strong>8k+</strong><span>Clientes felizes</span></div>
+        <div class="stat"><strong>12</strong><span>Anos de experiência</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Avaliação média</span></div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section testimonials" id="reviews">
+      <div class="container reveal">
+        <div class="eyebrow">Testimonials</div>
+        <h2 class="section-title">People Love Burger</h2>
+        <div class="testimonial-box" aria-live="polite">
+          <div class="quote-mark">“</div>
+          <p class="testimonial-text" id="testimonialText">O hambúrguer é simplesmente incrível! O pão é macio, a carne é suculenta e o molho da casa faz toda a diferença. Já quero voltar!</p>
+          <div class="testimonial-name" id="testimonialName">Ana Oliveira</div>
+          <div class="testimonial-role" id="testimonialRole">Cliente da casa</div>
+          <div class="slider-controls">
+            <button type="button" id="prevReview" aria-label="Depoimento anterior">←</button>
+            <button type="button" id="nextReview" aria-label="Próximo depoimento">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="offers">
+      <img class="newsletter-food left" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=85" alt="Batatas fritas crocantes">
+      <img class="newsletter-food right" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=85" alt="Sobremesa gelada de chocolate">
+      <div class="container newsletter-inner reveal">
+        <div class="eyebrow">Stay in the loop</div>
+        <h2 class="section-title">Join for Hot Offers</h2>
+        <p>Receba novidades, lançamentos e ofertas especiais diretamente no seu e-mail.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label for="emailInput" class="sr-only" style="position:absolute;left:-9999px">Seu e-mail</label>
+          <input id="emailInput" type="email" placeholder="Digite seu melhor e-mail" required>
+          <button class="btn" type="submit">Quero receber ↗</button>
+        </form>
+        <p id="formMessage" role="status" style="margin-top:12px;font-weight:600"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#home"><span class="brand-mark">B</span>BURGER</a>
+          <p class="footer-about">O sabor americano que você ama, com ingredientes frescos e receitas preparadas com paixão.</p>
+          <div class="socials">
+            <a href="https://instagram.com/" aria-label="Instagram">ig</a>
+            <a href="https://facebook.com/" aria-label="Facebook">f</a>
+            <a href="https://tiktok.com/" aria-label="TikTok">tk</a>
+          </div>
+        </div>
+        <div class="footer-col"><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#menu">Cardápio</a></li><li><a href="#about">Sobre nós</a></li><li><a href="#chefs">Nossa equipe</a></li></ul></div>
+        <div class="footer-col"><h3>Horários</h3><ul><li><p>Terça a quinta: 18h–23h</p></li><li><p>Sexta e sábado: 18h–00h</p></li><li><p>Domingo: 18h–23h</p></li><li><p>Segunda: fechado</p></li></ul></div>
+        <div class="footer-col"><h3>Fale com a gente</h3><ul><li><p>📍 Seu endereço aqui</p></li><li><a href="tel:+5511999999999">📞 (11) 99999-9999</a></li><li><a href="mailto:contato@burger.com">✉ contato@burger.com</a></li></ul></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Burger. Todos os direitos reservados. Feito para quem ama comer bem.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile: abre/fecha e recolhe após selecionar um link.
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // Destaque visual das categorias.
+    document.querySelectorAll('.category').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.category').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+      });
+    });
+
+    // Fade-in conforme os elementos entram na tela.
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    // Flutuação + parallax suave do hambúrguer do hero.
+    const heroBurger = document.getElementById('heroBurger');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, 500);
+          if (heroBurger && window.innerWidth > 700) {
+            heroBurger.style.translate = `0 ${y * 0.075}px`;
+          } else if (heroBurger) {
+            heroBurger.style.translate = `0 ${y * 0.025}px`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Carrossel de depoimentos.
+    const reviews = [
+      { text: 'O hambúrguer é simplesmente incrível! O pão é macio, a carne é suculenta e o molho da casa faz toda a diferença. Já quero voltar!', name: 'Ana Oliveira', role: 'Cliente da casa' },
+      { text: 'Ambiente muito agradável e batatas deliciosas. Dá para perceber o cuidado com os ingredientes. Recomendo demais!', name: 'Pedro Santos', role: 'Cliente da casa' },
+      { text: 'O Cheese Bacon virou meu favorito. Atendimento atencioso e comida muito bem preparada. Uma experiência excelente!', name: 'Camila Rocha', role: 'Cliente da casa' }
+    ];
+    let reviewIndex = 0;
+    function showReview(index) {
+      const review = reviews[index];
+      document.getElementById('testimonialText').textContent = review.text;
+      document.getElementById('testimonialName').textContent = review.name;
+      document.getElementById('testimonialRole').textContent = review.role;
+    }
+    document.getElementById('prevReview').addEventListener('click', () => {
+      reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length;
+      showReview(reviewIndex);
+    });
+    document.getElementById('nextReview').addEventListener('click', () => {
+      reviewIndex = (reviewIndex + 1) % reviews.length;
+      showReview(reviewIndex);
+    });
+
+    // Formulário demonstrativo: valida o e-mail e informa que a integração é necessária.
+    document.getElementById('newsletterForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      document.getElementById('formMessage').textContent = `Obrigado! ${email} foi informado. Conecte um serviço de e-mail para ativar os cadastros.`;
+      event.target.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
