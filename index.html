@@ -78,7 +78,7 @@
     .hero h1 span { color: var(--mustard); display: block; }
     .hero-copy p { max-width: 350px; margin: 24px 0; color: rgba(255,255,255,.82); line-height: 1.8; font-size: .9rem; }
     .hero-visual { position: relative; min-width: 0; }
-    .hero-burger { width: min(590px, 130%); max-width: none; margin-left: -12%; filter: drop-shadow(0 28px 24px rgba(45,0,0,.32)); animation: float 4.5s ease-in-out infinite; position: relative; z-index: 2; }
+    .hero-burger { width: min(590px, 130%); max-width: none; margin-left: -12%; mix-blend-mode: multiply; filter: contrast(1.08) saturate(1.08) drop-shadow(0 28px 24px rgba(45,0,0,.32)); animation: float 4.5s ease-in-out infinite; position: relative; z-index: 2; }
     .side-food { width: 190px; height: 190px; object-fit: cover; border-radius: 50%; border: 8px solid rgba(255,255,255,.9); position: absolute; box-shadow: var(--shadow); }
     .side-food.pizza { top: 2%; left: -15%; transform: rotate(-13deg); }
     .side-food.fries { right: -18%; bottom: 0; width: 150px; height: 150px; transform: rotate(12deg); }
@@ -100,7 +100,7 @@
     .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .feature { padding: 28px 18px; background: white; border-radius: var(--radius); box-shadow: 0 10px 35px rgba(65,25,18,.06); transition: transform .3s, background .3s; }
     .feature:hover { transform: translateY(-8px); background: #fff0d3; }
-    .feature-icon { width: 66px; height: 66px; margin: 0 auto 17px; display: grid; place-items: center; border-radius: 22px; background: #fff0d3; font-size: 1.8rem; }
+    .feature-icon { width: 66px; height: 66px; margin: 0 auto 17px; overflow: hidden; border-radius: 22px; background: #fff0d3; }\n    .feature-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .feature h3 { font: 1.35rem var(--display); margin-bottom: 7px; }
     .feature p { color: var(--muted); font-size: .78rem; line-height: 1.65; }
 
@@ -315,7 +315,7 @@
       </ul>
       <div class="nav-actions">
         <a class="btn order-btn" href="#menu">Order Now ↗</a>
-        <a class="btn cart-btn" href="#menu" aria-label="Ver cardápio">Cart Now 🛒</a>
+        <a class="btn cart-btn" href="#menu" aria-label="Ver cardápio">Ver cardápio</a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </nav>
@@ -333,10 +333,7 @@
           <div class="hero-note">FEITO NA HORA • FEITO COM PAIXÃO</div>
         </div>
         <div class="hero-visual" id="heroVisual">
-          <span class="ingredient i1" aria-hidden="true">🌶️</span>
-          <span class="ingredient i2" aria-hidden="true">🍅</span>
-          <span class="ingredient i3" aria-hidden="true">🧀</span>
-          <span class="ingredient i4" aria-hidden="true">🍟</span>
+
           <div class="hero-sticker">100%<br>DELICIOUS</div>
           <img class="side-food pizza" src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=500&q=85" alt="Hambúrguer artesanal com queijo e molho">
           <img class="hero-burger" id="heroBurger" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=90" alt="Hambúrguer artesanal alto com queijo, alface e tomate">
@@ -353,10 +350,10 @@
         <p class="section-copy">A gente acredita que um bom burger começa com ingredientes de qualidade e termina com aquele sorriso de quem já quer repetir.</p>
       </div>
       <div class="feature-grid">
-        <article class="feature reveal"><div class="feature-icon">🏆</div><h3>Qualidade</h3><p>Ingredientes selecionados e sabor de verdade em cada mordida.</p></article>
-        <article class="feature reveal"><div class="feature-icon">🥬</div><h3>Comida Fresca</h3><p>Preparos feitos na hora, com cuidado em cada detalhe.</p></article>
-        <article class="feature reveal"><div class="feature-icon">👨‍🍳</div><h3>Melhor Chef</h3><p>Receitas especiais criadas por quem ama cozinhar.</p></article>
-        <article class="feature reveal"><div class="feature-icon">⏰</div><h3>Atendimento</h3><p>Atendimento atencioso para deixar seu pedido ainda melhor.</p></article>
+        <article class="feature reveal"><div class="feature-icon"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=180&q=85" alt="Hambúrguer artesanal"></div><h3>Qualidade</h3><p>Ingredientes selecionados e sabor de verdade em cada mordida.</p></article>
+        <article class="feature reveal"><div class="feature-icon"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=180&q=85" alt="Batatas fritas"></div><h3>Comida Fresca</h3><p>Preparos feitos na hora, com cuidado em cada detalhe.</p></article>
+        <article class="feature reveal"><div class="feature-icon"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=180&q=85" alt="Hambúrguer com queijo"></div><h3>Melhor Chef</h3><p>Receitas especiais criadas por quem ama cozinhar.</p></article>
+        <article class="feature reveal"><div class="feature-icon"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=180&q=85" alt="Sobremesa gelada"></div><h3>Atendimento</h3><p>Atendimento atencioso para deixar seu pedido ainda melhor.</p></article>
       </div>
     </section>
 
@@ -400,7 +397,7 @@
           <div class="menu-list">
             <article class="menu-item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=85" alt="Classic Burger"><div><h3>Classic Burger</h3><p>Pão brioche, burger bovino, queijo, alface e molho da casa.</p></div><span class="price">R$ 29,90</span></article>
             <article class="menu-item"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=300&q=85" alt="Cheese Bacon Burger"><div><h3>Cheese Bacon</h3><p>Hambúrguer artesanal, queijo derretido e bacon crocante.</p></div><span class="price">R$ 34,90</span></article>
-            <article class="menu-item"><img src="https://images.unsplash.com/photo- burger" alt="Double Burger" onerror="this.src='https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300&q=85'"><div><h3>Double Burger</h3><p>Dois burgers suculentos, queijo e molho especial.</p></div><span class="price">R$ 38,90</span></article>
+            <article class="menu-item"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300&q=85" alt="Double Burger"><div><h3>Double Burger</h3><p>Dois burgers suculentos, queijo e molho especial.</p></div><span class="price">R$ 38,90</span></article>
             <article class="menu-item"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=85" alt="Golden Fries"><div><h3>Golden Fries</h3><p>Batatas douradas e crocantes com tempero especial.</p></div><span class="price">R$ 16,90</span></article>
             <article class="menu-item"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=300&q=85" alt="Batata frita com cheddar"><div><h3>Cheddar Fries</h3><p>Batatas fritas cobertas com cheddar cremoso.</p></div><span class="price">R$ 22,90</span></article>
             <article class="menu-item"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=85" alt="Milkshake de chocolate"><div><h3>Chocolate Shake</h3><p>Sobremesa cremosa de chocolate com cobertura.</p></div><span class="price">R$ 18,90</span></article>
@@ -478,7 +475,7 @@
         </div>
         <div class="footer-col"><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#menu">Cardápio</a></li><li><a href="#about">Sobre nós</a></li><li><a href="#chefs">Nossa equipe</a></li></ul></div>
         <div class="footer-col"><h3>Horários</h3><ul><li><p>Terça a quinta: 18h–23h</p></li><li><p>Sexta e sábado: 18h–00h</p></li><li><p>Domingo: 18h–23h</p></li><li><p>Segunda: fechado</p></li></ul></div>
-        <div class="footer-col"><h3>Fale com a gente</h3><ul><li><p>📍 Seu endereço aqui</p></li><li><a href="tel:+5511999999999">📞 (11) 99999-9999</a></li><li><a href="mailto:contato@burger.com">✉ contato@burger.com</a></li></ul></div>
+        <div class="footer-col"><h3>Fale com a gente</h3><ul><li><p>Seu endereço aqui</p></li><li><a href="tel:+5511999999999">(11) 99999-9999</a></li><li><a href="mailto:contato@burger.com">contato@burger.com</a></li></ul></div>
       </div>
       <div class="copyright">© <span id="year"></span> Burger. Todos os direitos reservados. Feito para quem ama comer bem.</div>
     </div>
